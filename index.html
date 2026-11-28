@@ -1,26 +1,70 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101713"><meta name="description" content="TERRA — тактическая стратегия о новых землях и древних племенах.">
-  <title>TERRA — хроники нового мира</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111813">
+  <meta name="description" content="TERRA — короткая тактическая экспедиция по новому миру.">
+  <title>TERRA — короткая экспедиция</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="shell">
-    <header class="topbar"><a class="brand" href="#" aria-label="Terra"><span class="brand-mark">✳</span><span>TERRA<small>CHRONICLES</small></span></a><div class="top-center"><span class="live-dot"></span><span data-i="session">ОДИНОЧНАЯ ЭКСПЕДИЦИЯ</span><span class="top-divider">/</span><span id="world-code">—</span></div><div class="top-actions"><button class="icon-btn" id="new-world" title="Новый мир">⟳</button><button class="icon-btn" id="settings-open" title="Настройки">⚙</button><button class="end-turn" id="end-turn">Завершить ход <span>↗</span></button></div></header>
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span><span>TERRA<small>FIELD NOTES</small></span></a>
+      <div class="session-label"><span class="live-dot"></span><span data-i="session">ЭКСПЕДИЦИЯ · 15 МИНУТ</span></div>
+      <div class="top-actions">
+        <div class="turn-pill"><span data-i="turn">ХОД</span><b id="turn-number">01</b><span class="turn-divider">/</span><span id="turn-limit">15</span></div>
+        <button class="icon-btn" id="new-world" aria-label="Новый мир" title="Новый мир">＋</button>
+        <button class="icon-btn" id="settings-open" aria-label="Настройки" title="Настройки">⚙</button>
+        <button class="end-turn" id="end-turn"><span data-i="endTurn">Мой ход</span><span>↗</span></button>
+      </div>
+    </header>
     <main class="layout">
       <aside class="sidebar left-sidebar">
-        <section class="world-card"><div class="eyebrow" data-i="currentWorld">ТЕКУЩИЙ МИР</div><h1 id="world-name">Зелёный рубеж</h1><div class="world-meta"><span id="world-seed">SEED 000000</span><span class="separator">•</span><span id="world-size-label">МАЛЫЙ МИР</span></div><div class="world-progress"><div class="progress-caption"><span data-i="discovered">ОТКРЫТО</span><strong id="explored-label">0%</strong></div><div class="progress-track"><i id="explored-bar"></i></div></div></section>
-        <section class="tribe-card"><div class="eyebrow" data-i="yourTribe">ВАШЕ ПЛЕМЯ</div><div class="tribe-head"><div class="tribe-emblem" id="tribe-emblem">✦</div><div><h2 id="tribe-name">Люмен</h2><p id="tribe-tagline">Хранители рассвета</p></div><button class="subtle-icon" id="tribe-open" title="Выбрать племя">⌄</button></div><div class="tribe-stats"><div><span>◈</span><b id="stars">5</b><small data-i="stars">ЗВЁЗДЫ</small></div><div><span>♙</span><b id="population">3</b><small data-i="population">ЖИТЕЛИ</small></div><div><span>⚑</span><b id="cities">1</b><small data-i="cities">ГОРОДА</small></div></div></section>
-        <section class="section-block"><div class="section-title"><span data-i="technologies">ТЕХНОЛОГИИ</span><button class="text-action" id="tech-open" data-i="allTech">ВСЕ ↗</button></div><div id="tech-list" class="tech-list"></div></section>
-        <section class="section-block log-block"><div class="section-title"><span data-i="chronicle">ХРОНИКА</span><span class="live-dot tiny"></span></div><div id="event-log" class="event-log"></div></section>
-        <footer class="sidebar-footer"><span>© TERRA STUDIO</span><span>v0.9.4</span></footer>
+        <section class="mission-card">
+          <div class="card-kicker"><span class="live-dot tiny"></span><span data-i="mission">МИССИЯ ЭКСПЕДИЦИИ</span></div>
+          <h1 data-i="missionTitle">Новый берег</h1>
+          <p class="mission-copy" data-i="missionDesc">Разведай побережье и займи древний маяк прежде, чем иссякнет время.</p>
+          <div class="mission-time"><span>◷</span><strong data-i="shortRun">ОКОЛО 15 МИНУТ</strong><span class="time-badge" id="turns-left">15 ходов</span></div>
+        </section>
+        <section class="tribe-card">
+          <div class="section-heading"><span data-i="yourTribe">ВАШЕ ПЛЕМЯ</span><button class="text-action" id="tribe-open" data-i="change">СМЕНИТЬ</button></div>
+          <div class="tribe-head"><div class="tribe-emblem" id="tribe-emblem">✦</div><div><h2 id="tribe-name">Люмен</h2><p id="tribe-tagline">Хранители рассвета</p></div></div>
+          <div class="resource-strip"><div><span class="resource-symbol gold">✦</span><b id="stars">5</b><small data-i="stars">ЗВЁЗДЫ</small></div><div><span class="resource-symbol">♙</span><b id="population">3</b><small data-i="people">ЖИТЕЛИ</small></div><div><span class="resource-symbol">⌂</span><b id="cities">1</b><small data-i="settlements">ПОСЕЛЕНИЯ</small></div></div>
+        </section>
+        <section class="goals-card">
+          <div class="section-heading"><span data-i="goals">ЦЕЛИ ПОХОДА</span><span class="goal-total" id="goal-total">0 / 4</span></div>
+          <div class="goal-list" id="goal-list"></div>
+        </section>
+        <section class="strategy-card"><div class="section-heading"><span data-i="strategy">ПЛАН НА ХОД</span><span class="strategy-step" id="strategy-step">01</span></div><p id="strategy-text"></p><div class="strategy-actions" id="strategy-actions"></div></section>
+        <section class="tech-card"><div class="section-heading"><span data-i="research">РАЗВИТИЕ</span><button class="text-action" id="tech-open" data-i="tree">ДРЕВО ↗</button></div><div id="tech-list" class="tech-list"></div></section>
+        <div class="sidebar-footer"><span>© TERRA STUDIO</span><button id="help-open" data-i="help">КАК ИГРАТЬ</button></div>
       </aside>
-      <section class="map-area"><div class="map-top"><div class="turn-pill"><span class="turn-icon">◷</span><span data-i="turn">ХОД</span><b id="turn-number">01</b></div><div class="map-legend"><span><i class="legend-dot land-dot"></i><span data-i="yourLand">ВАШИ ЗЕМЛИ</span></span><span><i class="legend-dot fog-dot"></i><span data-i="unknown">НЕИЗВЕДАННОЕ</span></span></div><button class="map-control" id="map-help">? <span data-i="controls">УПРАВЛЕНИЕ</span></button></div><div id="map" class="hex-map" aria-label="Игровая карта"></div><div class="map-bottom"><div class="toast" id="toast"><span class="toast-spark">✳</span><span id="toast-text">Выберите клетку, чтобы изучить её</span></div><div class="map-coords" id="map-coords">СЕКТОР 01—01</div></div></section>
-      <aside class="sidebar right-sidebar"><section class="inspector-head"><div class="eyebrow" data-i="overview">ОБЗОР</div><h2 id="tile-title">Столица</h2><p id="tile-subtitle">Сердце вашего племени</p></section><div class="inspector-divider"></div><section class="inspector-content" id="tile-info"></section><div class="actions-area" id="tile-actions"></div><section class="tip-card" id="tip-card"><div class="tip-icon">✦</div><div><div class="eyebrow" data-i="tip">СОВЕТ СТРАТЕГА</div><p id="tip-text">Исследуйте соседние клетки, чтобы найти плодородные земли и новые ресурсы.</p></div><button id="tip-close" class="subtle-icon" aria-label="Скрыть совет">×</button></section><div class="mini-map-wrap"><div class="section-title"><span data-i="miniMap">МИНИ-КАРТА</span><span class="eyebrow" id="mini-dims">12 × 9</span></div><div id="mini-map" class="mini-map"></div></div></aside>
+      <section class="map-area">
+        <div class="map-top">
+          <div class="world-label"><span class="world-icon">⌖</span><div><strong id="world-name">Зелёный рубеж</strong><small><span data-i="sector">СЕКТОР</span> <b id="world-seed">000000</b></small></div></div>
+          <div class="map-progress"><div class="progress-label"><span data-i="explored">ОТКРЫТО</span><b id="explored-label">12%</b></div><div class="progress-track"><i id="explored-bar"></i></div></div>
+          <div class="map-tools"><button id="zoom-out" class="map-tool" aria-label="Уменьшить карту">−</button><button id="zoom-in" class="map-tool" aria-label="Увеличить карту">＋</button><button id="center-map" class="map-tool" aria-label="К центру">⌖</button></div>
+        </div>
+        <div class="map-legend"><span><i class="legend-mark player-mark"></i><span data-i="yourLand">ВАШИ ЗЕМЛИ</span></span><span><i class="legend-mark fog-mark"></i><span data-i="fog">ТУМАН</span></span><span><i class="legend-mark rival-mark"></i><span data-i="rival">СОПЕРНИК</span></span></div>
+        <div id="map-scroll" class="map-scroll"><div id="map" class="hex-map" aria-label="Игровая гекс-карта"></div></div>
+        <div class="map-bottom"><div class="hint-line"><span class="hint-star">✦</span><span id="toast-text">Выбери подсвеченную клетку — отряд отправится в разведку</span></div><span class="map-coords" id="map-coords">06 : 04</span></div>
+      </section>
+      <aside class="sidebar right-sidebar" id="inspector">
+        <div class="selected-head"><div class="tile-swatch" id="tile-swatch">⌂</div><div><div class="eyebrow" data-i="selectedTile">ВЫБРАНА КЛЕТКА</div><h2 id="tile-title">Столица</h2><p id="tile-subtitle">Дом вашего племени</p></div></div>
+        <div id="tile-info" class="tile-info"></div>
+        <div class="actions-area" id="tile-actions"></div>
+        <div class="inspector-foot"><div class="tip-icon">✦</div><p id="tip-text">Проведи разведчика к руинам на востоке — там начинается путь к победе.</p></div>
+        <div class="mini-map-wrap"><div class="section-heading"><span data-i="miniMap">МИНИ-КАРТА</span><span class="eyebrow" id="mini-dims">9 × 7</span></div><div id="mini-map" class="mini-map"></div></div>
+      </aside>
     </main>
   </div>
+  <nav class="mobile-dock" aria-label="Действия"><button id="dock-explore"><span>◎</span><small data-i="scout">РАЗВЕДКА</small></button><button id="dock-research"><span>✦</span><small data-i="research">РАЗВИТИЕ</small></button><button id="dock-goals"><span>☷</span><small data-i="goals">ЦЕЛИ</small></button><button id="dock-end"><span>↗</span><small data-i="endTurn">МОЙ ХОД</small></button></nav>
   <div class="modal-backdrop hidden" id="modal"><section class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></section></div>
   <script src="game.js"></script>
-</body></html>
+</body>
+</html>
 
